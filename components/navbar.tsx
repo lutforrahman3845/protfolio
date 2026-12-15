@@ -66,10 +66,10 @@ export function Navbar() {
                     <Link
                       href={href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative -mb-px flex h-11 items-center rounded-t-xl border px-5 font-poppins text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground ${
+                      className={`flex h-11 items-center rounded-md px-5 font-poppins text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground ${
                         active
-                          ? "border-foreground/10 border-b-background bg-background text-foreground"
-                          : "border-transparent text-foreground/60 hover:text-foreground"
+                          ? "font-bold text-foreground"
+                          : "font-medium text-foreground/60 hover:text-foreground"
                       }`}
                     >
                       {label}
