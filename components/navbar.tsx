@@ -30,9 +30,6 @@ function Mark() {
       >
         LR
       </span>
-      <span className="font-poppins text-sm font-semibold tracking-tight text-foreground">
-        Lutfor Rahman
-      </span>
     </Link>
   );
 }
