@@ -8,6 +8,8 @@ export const SITE = {
   name: "Lutfor Rahman",
   jobTitle: "Software Engineer",
   email: "lutforrahman.dev.bd@gmail.com",
+  /* E.164, digits only after the +: wa.me links need the bare digits. */
+  whatsapp: "+8801571501113",
   locale: "en_US",
   location: {
     city: "Dhaka",

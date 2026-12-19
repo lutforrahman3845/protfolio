@@ -2,13 +2,8 @@ import type { Metadata } from "next";
 import { Globe, Mail, MapPin } from "lucide-react";
 import { ContactForm } from "@/components/contact/contact-form";
 import { Card } from "@/components/ui/card";
+import { SOCIALS } from "@/components/social-links";
 import { SITE } from "@/lib/site";
-import {
-  FacebookIcon,
-  GithubIcon,
-  LinkedinIcon,
-  XIcon,
-} from "@/components/brand-icons";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -23,13 +18,6 @@ export const metadata: Metadata = {
       "Tell me about your project — timeline, scope, and what success looks like. Available for freelance and full-time work, remote worldwide.",
   },
 };
-
-const SOCIALS = [
-  { name: "GitHub", href: "https://github.com/lutforrahman3845", Icon: GithubIcon },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/lutfor-rahman-dev/", Icon: LinkedinIcon },
-  { name: "X", href: "https://x.com/lutf0rRahman", Icon: XIcon },
-  { name: "Facebook", href: "https://www.facebook.com/mohammed.lutfor.315/", Icon: FacebookIcon },
-];
 
 function Detail({
   icon,
