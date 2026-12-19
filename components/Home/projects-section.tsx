@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ProjectLinks } from "@/components/projects/project-links";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { PROJECTS, type Project } from "@/lib/projects";
@@ -87,9 +87,70 @@ function Sheet({
   );
 }
 
+/* Scroll-pinning only where the whole folder fits on screen. Keep this query
+   in sync with the `[@media(...)]:` Tailwind classes on the section below. */
+const PIN_QUERY = "(min-width: 768px) and (min-height: 680px)";
+
 export function ProjectsSection() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const track = useRef<HTMLElement>(null);
+  const pinned = useRef(false);
+
+  // While pinned, the section is a tall scroll track and the folder sticks to
+  // the viewport; scroll progress through the track picks the front project.
+  useEffect(() => {
+    const media = window.matchMedia(PIN_QUERY);
+    let frame = 0;
+
+    function update() {
+      frame = 0;
+      const el = track.current;
+      if (!el || !pinned.current) return;
+      const rect = el.getBoundingClientRect();
+      const range = rect.height - window.innerHeight;
+      if (range <= 0) return;
+      const progress = Math.min(1, Math.max(0, -rect.top / range));
+      setActive(Math.min(PROJECTS.length - 1, Math.floor(progress * PROJECTS.length)));
+    }
+
+    function onScroll() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+
+    function onMedia() {
+      pinned.current = media.matches;
+      update();
+    }
+
+    onMedia();
+    media.addEventListener("change", onMedia);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      media.removeEventListener("change", onMedia);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  function select(index: number) {
+    const el = track.current;
+    if (!pinned.current || !el) {
+      setActive(index);
+      return;
+    }
+    // Scroll to the middle of that project's slice of the track, so the tab
+    // and the scroll position never disagree.
+    const top = el.getBoundingClientRect().top + window.scrollY;
+    const range = el.offsetHeight - window.innerHeight;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({
+      top: top + ((index + 0.5) / PROJECTS.length) * range,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }
 
   function onKeyDown(event: React.KeyboardEvent, index: number) {
     const keys: Record<string, number> = {
@@ -103,13 +164,18 @@ export function ProjectsSection() {
     if (!(event.key in keys)) return;
     event.preventDefault();
     const next = (keys[event.key] + PROJECTS.length) % PROJECTS.length;
-    setActive(next);
+    select(next);
     tabs.current[next]?.focus();
   }
 
   return (
-    <section id="projects" className="w-full scroll-mt-6 px-5 py-14 sm:px-6 sm:py-20">
-      <div className="mx-auto max-w-6xl">
+    <section
+      ref={track}
+      id="projects"
+      className="w-full scroll-mt-6 px-5 py-14 sm:px-6 sm:py-20 [@media(min-width:768px)_and_(min-height:680px)]:h-[calc(100svh+var(--steps)*70svh)] [@media(min-width:768px)_and_(min-height:680px)]:py-0"
+      style={{ "--steps": PROJECTS.length - 1 } as React.CSSProperties}
+    >
+      <div className="mx-auto max-w-6xl [@media(min-width:768px)_and_(min-height:680px)]:sticky [@media(min-width:768px)_and_(min-height:680px)]:top-0 [@media(min-width:768px)_and_(min-height:680px)]:flex [@media(min-width:768px)_and_(min-height:680px)]:h-svh [@media(min-width:768px)_and_(min-height:680px)]:flex-col [@media(min-width:768px)_and_(min-height:680px)]:justify-center [@media(min-width:768px)_and_(min-height:680px)]:pt-16">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 sm:mb-8">
           <SectionHeading className="mb-0 sm:mb-0">Selected work</SectionHeading>
           <Link
@@ -150,7 +216,7 @@ export function ProjectsSection() {
                   aria-selected={selected}
                   aria-controls="project-sheet"
                   tabIndex={selected ? 0 : -1}
-                  onClick={() => setActive(i)}
+                  onClick={() => select(i)}
                   onKeyDown={(e) => onKeyDown(e, i)}
                   className={`absolute flex cursor-pointer items-center rounded-t-xl border border-b-0 border-foreground/10 bg-(--plate) px-5 text-lg font-medium tracking-tight transition-[transform,color] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground motion-reduce:transition-none sm:px-6 sm:text-xl ${
                     selected ? "text-(--deep)" : "text-foreground/55 hover:text-foreground"
