@@ -29,7 +29,7 @@ export function Plate({
 }) {
   return (
     <div
-      className={cn("relative overflow-hidden rounded-2xl bg-(--plate)", className)}
+      className={cn("relative overflow-hidden rounded-xs border-3 border-foreground bg-(--plate)", className)}
       style={{ "--plate": tint } as React.CSSProperties}
     >
       <Image

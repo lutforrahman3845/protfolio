@@ -42,11 +42,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/* Left: a sticky heading. Right: the content. Stacks below lg. */
-function Chapter({ title, children }: { title: string; children: React.ReactNode }) {
+/* Left: a sticky caption box. Right: the content. Stacks below lg. */
+function Chapter({
+  number,
+  title,
+  children,
+}: {
+  number: number;
+  title: string;
+  children: React.ReactNode;
+}) {
   return (
-    <section className="grid gap-5 border-t border-foreground/10 pt-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12 lg:pt-10">
-      <h2 className="text-2xl font-medium leading-tight tracking-tight sm:text-3xl lg:sticky lg:top-8 lg:self-start">
+    <section className="grid gap-5 border-t-3 border-foreground pt-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12 lg:pt-10">
+      <h2 className="self-start justify-self-start bg-foreground px-3 pt-2 pb-1 text-2xl uppercase leading-tight tracking-wide text-background sm:text-3xl lg:sticky lg:top-20">
+        <span className="block font-poppins text-xs font-semibold normal-case tracking-wider text-background/75">
+          Chapter {number}
+        </span>
         {title}
       </h2>
       <div className="min-w-0">{children}</div>
@@ -86,7 +97,7 @@ function ProjectFigure({ figure, tint }: { figure: Figure; tint: string }) {
           alt={figure.alt}
           sizes={sizes}
           placeholder="blur"
-          className="h-auto w-full rounded-2xl border border-foreground/10"
+          className="h-auto w-full rounded-xs border-3 border-foreground shadow-ink-lg"
         />
       )}
 
@@ -96,7 +107,7 @@ function ProjectFigure({ figure, tint }: { figure: Figure; tint: string }) {
           role="region"
           aria-label={`${figure.caption} Scrollable.`}
           data-lenis-prevent
-          className="custom-scrollbar mx-auto h-[min(42rem,75vh)] max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-foreground/10 bg-surface focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="custom-scrollbar mx-auto h-[min(42rem,75vh)] max-w-3xl overflow-y-auto overscroll-contain rounded-xs border-3 border-foreground shadow-ink-lg bg-surface focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <Image
             src={figure.image}
@@ -125,7 +136,7 @@ function Facts({ project }: { project: Project }) {
   ];
 
   return (
-    <dl className="grid grid-cols-2 gap-x-8 gap-y-6 border-t border-foreground/10 pt-6 lg:grid-cols-4">
+    <dl className="grid grid-cols-2 gap-x-8 gap-y-6 border-t-3 border-foreground pt-6 lg:grid-cols-4">
       {facts.map(({ term, value }) => (
         <div key={term} className={term === "Built with" ? "col-span-2 lg:col-span-1" : undefined}>
           <dt className="font-poppins text-sm text-foreground/60">{term}</dt>
@@ -167,7 +178,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <header className="mt-8 sm:mt-12">
           <h1
-            className="text-[clamp(4rem,16vw,12rem)] font-medium leading-[0.82] tracking-tight text-(--deep)"
+            className="text-[clamp(4rem,16vw,12rem)] uppercase leading-[0.85] tracking-wide text-(--deep)"
             style={{ "--deep": project.theme.deep } as React.CSSProperties}
           >
             {project.name}
@@ -180,7 +191,7 @@ export default async function ProjectPage({ params }: Props) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-block font-poppins text-base font-medium underline decoration-foreground/30 underline-offset-[6px] transition-colors hover:decoration-foreground focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
+              className="mt-6 inline-block font-poppins text-base font-medium underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:decoration-foreground focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               Visit the live site
             </a>
@@ -202,11 +213,11 @@ export default async function ProjectPage({ params }: Props) {
         />
 
         <div className="mt-16 flex flex-col gap-16 sm:mt-24 sm:gap-24">
-          <Chapter title="The problem">
+          <Chapter number={1} title="The problem">
             <Prose paragraphs={project.problem} />
           </Chapter>
 
-          <Chapter title="What I built">
+          <Chapter number={2} title="What I built">
             <p className="max-w-2xl font-poppins text-base leading-relaxed text-foreground/75 sm:text-lg">
               {project.built.intro}
             </p>
@@ -221,11 +232,11 @@ export default async function ProjectPage({ params }: Props) {
 
           <ProjectFigure figure={project.figures[0]} tint={project.theme.tint} />
 
-          <Chapter title="Decisions that mattered">
+          <Chapter number={3} title="Decisions that mattered">
             <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
               {project.decisions.map((d) => (
                 <div key={d.title}>
-                  <h3 className="text-xl font-medium leading-snug tracking-tight sm:text-2xl">{d.title}</h3>
+                  <h3 className="text-2xl uppercase leading-snug tracking-wide sm:text-3xl">{d.title}</h3>
                   <p className="mt-3 font-poppins text-base leading-relaxed text-foreground/70">{d.body}</p>
                 </div>
               ))}
@@ -236,12 +247,12 @@ export default async function ProjectPage({ params }: Props) {
             <ProjectFigure key={figure.image.src} figure={figure} tint={project.theme.tint} />
           ))}
 
-          <Chapter title="Palette">
+          <Chapter number={4} title="Palette">
             <ul className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               {project.palette.map((c) => (
                 <li key={c.hex}>
                   <div
-                    className="h-20 rounded-lg border border-foreground/10 bg-(--swatch)"
+                    className="h-20 rounded-xs border-2 border-foreground bg-(--swatch)"
                     style={{ "--swatch": c.hex } as React.CSSProperties}
                   />
                   <p className="mt-2 font-poppins text-sm text-foreground">{c.name}</p>
@@ -251,7 +262,7 @@ export default async function ProjectPage({ params }: Props) {
             </ul>
           </Chapter>
 
-          <Chapter title="Where it stands">
+          <Chapter number={5} title="Where it stands">
             <Prose paragraphs={project.status} />
           </Chapter>
         </div>
@@ -259,14 +270,14 @@ export default async function ProjectPage({ params }: Props) {
         {next.slug !== project.slug && (
           <Link
             href={`/projects/${next.slug}`}
-            className="group mt-20 grid overflow-hidden rounded-2xl bg-(--plate) focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent sm:mt-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+            className="group mt-20 grid overflow-hidden rounded-xs border-3 border-foreground bg-(--plate) shadow-ink-lg focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent sm:mt-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
             style={{ "--plate": next.theme.tint } as React.CSSProperties}
           >
             <div className="flex flex-col justify-between gap-6 p-6 sm:p-10">
               <p className="font-poppins text-sm text-foreground/70">Next case study</p>
               <div>
                 <p
-                  className="text-[clamp(3rem,9vw,6rem)] font-medium leading-[0.85] tracking-tight text-(--deep)"
+                  className="font-bangers text-[clamp(3rem,9vw,6rem)] uppercase leading-[0.85] tracking-wide text-(--deep)"
                   style={{ "--deep": next.theme.deep } as React.CSSProperties}
                 >
                   {next.name}

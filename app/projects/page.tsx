@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { panelClasses } from "@/components/manga/panel";
 import { ProjectLinks } from "@/components/projects/project-links";
 import { PROJECTS, type Project } from "@/lib/projects";
 
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   },
 };
 
-function ProjectRow({ project, preload }: { project: Project; preload: boolean }) {
+function ProjectRow({ project, index, preload }: { project: Project; index: number; preload: boolean }) {
   const facts = [
     { term: "Year", value: project.year },
     { term: "Type", value: project.kind },
@@ -27,12 +28,19 @@ function ProjectRow({ project, preload }: { project: Project; preload: boolean }
   ];
 
   return (
-    <li className="grid gap-6 border-t border-foreground/10 py-8 sm:py-10 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)_15rem] lg:gap-10">
+    <li
+      className={panelClasses({
+        shadow: "lg",
+        tilt: index % 2 === 0 ? -1 : 1,
+        className:
+          "grid gap-6 p-5 sm:p-8 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)] lg:grid-cols-[20rem_minmax(0,1fr)_15rem] lg:gap-10",
+      })}
+    >
       <Link
         href={`/projects/${project.slug}`}
         tabIndex={-1}
         aria-hidden="true"
-        className="group relative block aspect-4/3 overflow-hidden rounded-xl bg-(--plate)"
+        className="group relative block aspect-4/3 overflow-hidden rounded-xs border-2 border-foreground bg-(--plate)"
         style={{ "--plate": project.theme.tint } as React.CSSProperties}
       >
         <Image
@@ -50,7 +58,7 @@ function ProjectRow({ project, preload }: { project: Project; preload: boolean }
           {project.kind}, {project.year}
         </p>
         <h2
-          className="text-5xl font-medium leading-none tracking-tight text-(--deep) sm:text-6xl"
+          className="text-5xl uppercase leading-none tracking-wide text-(--deep) sm:text-6xl"
           style={{ "--deep": project.theme.deep } as React.CSSProperties}
         >
           {project.name}
@@ -79,16 +87,19 @@ export default function ProjectsPage() {
   return (
     <main className="w-full px-5 py-6 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-6xl">
-        <h1 className="font-poppins font-bold uppercase tracking-tighter leading-[0.9] text-[clamp(2.5rem,9vw,5.5rem)]">
+        <h1 className="uppercase leading-[0.9] tracking-wide text-[clamp(2.75rem,9vw,6rem)]">
           Projects
+          <span aria-hidden="true" className="ml-4 align-middle font-dela text-xl tracking-[0.2em] text-accent">
+            プロジェクト
+          </span>
         </h1>
         <p className="mt-3 max-w-xl font-poppins text-base text-foreground/60 sm:text-lg">
           {description}
         </p>
 
-        <ul className="mt-10 border-b border-foreground/10 sm:mt-14">
+        <ul className="mt-10 flex flex-col gap-10 sm:mt-14 sm:gap-14">
           {PROJECTS.map((project, i) => (
-            <ProjectRow key={project.slug} project={project} preload={i === 0} />
+            <ProjectRow key={project.slug} project={project} index={i} preload={i === 0} />
           ))}
         </ul>
       </div>
