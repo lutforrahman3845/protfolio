@@ -123,6 +123,18 @@ body {
   border-width: 10px 6px 0 6px;
   border-color: var(--input) transparent transparent transparent;
 }
+.bubble-tail-top::before {
+  top: -14px;
+  left: 2.5rem;
+  border-width: 0 8px 12px 8px;
+  border-color: transparent transparent var(--foreground) transparent;
+}
+.bubble-tail-top::after {
+  top: -10px;
+  left: calc(2.5rem + 2px);
+  border-width: 0 6px 10px 6px;
+  border-color: transparent transparent var(--input) transparent;
+}
 
 /* A page turning in: content revealed left to right. */
 @keyframes ink-wipe {
