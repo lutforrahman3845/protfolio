@@ -24,7 +24,6 @@
   --color-success: var(--success);
   --color-danger: var(--danger);
   --color-live: var(--live);
-  --font-bangers: var(--font-bangers);
   --font-dela: var(--font-dela);
   --font-poppins: var(--font-poppins);
   --font-mono: var(--font-mono);
@@ -43,16 +42,15 @@ body {
   font-family: var(--font-poppins), sans-serif;
 }
 
-/* Headings are lettered in Bangers unless they opt into Poppins. Bangers has
-   one weight: never fake-bold it. */
+/* Headings are lettered in Dela Gothic One (heavy anime title-card type)
+   unless they opt into Poppins. It has one weight: never fake-bold it. */
 @layer base {
   h1,
   h2,
   h3 {
-    font-family: var(--font-bangers), Impact, sans-serif;
+    font-family: var(--font-dela), sans-serif;
     font-weight: 400;
     font-synthesis: none;
-    letter-spacing: 0.02em;
   }
 
   :focus-visible {

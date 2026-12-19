@@ -24,7 +24,7 @@ function Mark() {
       href="/"
       className="flex h-11 items-center gap-3 rounded-xs md:self-end focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
-      <span className="flex h-9 w-9 items-center justify-center rounded-xs bg-foreground pt-1 font-bangers text-2xl leading-none text-background">
+      <span className="flex h-9 w-9 items-center justify-center rounded-xs bg-foreground font-dela text-base leading-none text-background">
         LR
       </span>
     </Link>
@@ -81,7 +81,7 @@ export function Navbar() {
                           aria-hidden="true"
                           viewBox="0 0 100 8"
                           preserveAspectRatio="none"
-                          className="absolute inset-x-4 bottom-1 h-2 text-accent"
+                          className="absolute bottom-1 left-4 h-2 w-[calc(100%-2rem)] text-accent"
                         >
                           <path
                             d="M2 5 C 25 1, 50 8, 98 3"
@@ -141,7 +141,7 @@ export function Navbar() {
                       className="flex items-baseline gap-3 py-4 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                     >
                       <span
-                        className={`font-bangers text-5xl uppercase leading-none tracking-wide ${
+                        className={`font-dela text-3xl uppercase leading-none ${
                           active ? "text-accent" : ""
                         }`}
                       >

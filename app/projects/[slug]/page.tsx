@@ -54,7 +54,7 @@ function Chapter({
 }) {
   return (
     <section className="grid gap-5 border-t-3 border-foreground pt-8 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-12 lg:pt-10">
-      <h2 className="self-start justify-self-start bg-foreground px-3 pt-2 pb-1 text-2xl uppercase leading-tight tracking-wide text-background sm:text-3xl lg:sticky lg:top-20">
+      <h2 className="self-start justify-self-start bg-foreground px-3 py-1.5 text-xl uppercase leading-tight text-background sm:text-2xl lg:sticky lg:top-20">
         <span className="block font-poppins text-xs font-semibold normal-case tracking-wider text-background/75">
           Chapter {number}
         </span>
@@ -178,7 +178,7 @@ export default async function ProjectPage({ params }: Props) {
 
         <header className="mt-8 sm:mt-12">
           <h1
-            className="text-[clamp(4rem,16vw,12rem)] uppercase leading-[0.85] tracking-wide text-(--deep)"
+            className="text-[clamp(3rem,11vw,8.5rem)] uppercase leading-[0.95] text-(--deep)"
             style={{ "--deep": project.theme.deep } as React.CSSProperties}
           >
             {project.name}
@@ -236,7 +236,7 @@ export default async function ProjectPage({ params }: Props) {
             <div className="grid gap-x-10 gap-y-10 md:grid-cols-2">
               {project.decisions.map((d) => (
                 <div key={d.title}>
-                  <h3 className="text-2xl uppercase leading-snug tracking-wide sm:text-3xl">{d.title}</h3>
+                  <h3 className="text-xl uppercase leading-snug sm:text-2xl">{d.title}</h3>
                   <p className="mt-3 font-poppins text-base leading-relaxed text-foreground/70">{d.body}</p>
                 </div>
               ))}
@@ -277,7 +277,7 @@ export default async function ProjectPage({ params }: Props) {
               <p className="font-poppins text-sm text-foreground/70">Next case study</p>
               <div>
                 <p
-                  className="font-bangers text-[clamp(3rem,9vw,6rem)] uppercase leading-[0.85] tracking-wide text-(--deep)"
+                  className="font-dela text-[clamp(2.25rem,6.5vw,4.5rem)] uppercase leading-[0.95] text-(--deep)"
                   style={{ "--deep": next.theme.deep } as React.CSSProperties}
                 >
                   {next.name}

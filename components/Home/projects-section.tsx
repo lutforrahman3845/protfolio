@@ -62,7 +62,7 @@ function Sheet({
             {project.kind}, {project.year}
           </p>
           <h3
-            className="mt-2 text-[clamp(3rem,7vw,5.75rem)] uppercase leading-[0.9] tracking-wide text-(--deep)"
+            className="mt-2 text-[clamp(2.25rem,5vw,4rem)] uppercase leading-[0.95] text-(--deep)"
             style={{ "--deep": project.theme.deep } as React.CSSProperties}
           >
             {project.name}
@@ -227,7 +227,7 @@ export function ProjectsSection() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => select(i)}
                   onKeyDown={(e) => onKeyDown(e, i)}
-                  className={`absolute flex cursor-pointer items-center rounded-t-xs border-3 border-b-0 border-foreground bg-(--plate) px-5 pt-1 font-bangers text-xl uppercase tracking-wide transition-[transform,color] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none sm:px-6 sm:text-2xl ${
+                  className={`absolute flex cursor-pointer items-center rounded-t-xs border-3 border-b-0 border-foreground bg-(--plate) px-5 font-dela text-base uppercase transition-[transform,color] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none sm:px-6 sm:text-lg ${
                     selected ? "text-(--deep)" : "text-foreground/60 hover:text-foreground"
                   }`}
                   style={

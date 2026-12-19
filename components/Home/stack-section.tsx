@@ -85,7 +85,7 @@ export function StackSection() {
               key={i}
               className="grid grid-cols-1 gap-4 border-b-3 border-foreground pb-6 last:border-0 last:pb-0 md:grid-cols-[300px_1fr] md:gap-0"
             >
-              <h3 className="text-2xl uppercase tracking-wide text-foreground sm:text-4xl">
+              <h3 className="text-xl uppercase text-foreground sm:text-3xl">
                 {group.category}
               </h3>
 

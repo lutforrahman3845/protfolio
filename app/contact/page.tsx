@@ -57,7 +57,7 @@ export default function ContactPage() {
   return (
     <main className="w-full px-5 sm:px-6 py-6 sm:py-10">
       <div className="max-w-6xl mx-auto">
-        <h1 className="uppercase leading-[0.9] tracking-wide text-[clamp(2.75rem,9vw,6rem)]">
+        <h1 className="uppercase leading-[1.05] text-[clamp(2.25rem,7vw,4.5rem)]">
           Contact me
           <span aria-hidden="true" className="ml-4 align-middle font-dela text-xl tracking-[0.2em] text-accent">
             コンタクト

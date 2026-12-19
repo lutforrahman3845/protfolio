@@ -11,7 +11,7 @@ export function HeroSection() {
       {/* Splash-page backdrop: tone on the right, speed lines bursting out. */}
       <Screentone density="light" className="mask-[linear-gradient(to_left,black,transparent_75%)]" />
       <SpeedLines variant="radial" className="absolute inset-0 h-full w-full text-foreground/7" />
-      <KatakanaTag className="absolute top-10 right-5 text-base sm:right-6">ポートフォリオ</KatakanaTag>
+      <KatakanaTag className="absolute right-5 bottom-10 text-base sm:right-6">ポートフォリオ</KatakanaTag>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start text-left">
         <div className="mb-8 flex items-center gap-4">
@@ -36,10 +36,10 @@ export function HeroSection() {
         </div>
 
         <div className="relative">
-          <Sfx className="absolute -top-10 -right-2 rotate-12 text-6xl sm:-top-14 sm:-right-20 sm:text-8xl">
+          <Sfx className="absolute -top-4 right-0 rotate-12 text-4xl sm:-top-14 sm:-right-20 sm:text-8xl">
             ドン!
           </Sfx>
-          <h1 className="relative text-[clamp(2.75rem,8vw,7rem)] uppercase leading-[0.92] tracking-wide text-foreground">
+          <h1 className="relative text-[clamp(2rem,5.2vw,4.5rem)] uppercase leading-[1.05] text-foreground">
             Your idea deserves
             <br />
             more than <span className="text-accent">just a website.</span>

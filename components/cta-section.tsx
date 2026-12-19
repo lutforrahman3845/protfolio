@@ -25,7 +25,7 @@ export function CtaSection() {
           <Sfx className="absolute -top-6 -right-6 rotate-12 text-4xl sm:-top-8 sm:-right-12 sm:text-6xl">
             BAM!
           </Sfx>
-          <h2 className="ink-outline uppercase leading-[0.85] tracking-wide text-[clamp(3rem,16vw,12rem)] text-background transition-colors group-hover:text-accent">
+          <h2 className="ink-outline uppercase leading-[0.95] text-[clamp(2.5rem,11vw,8.5rem)] text-background transition-colors group-hover:text-accent">
             Let&apos;s work
           </h2>
         </Link>

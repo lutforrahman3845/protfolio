@@ -13,11 +13,11 @@ export function SectionHeading({
 }) {
   return (
     <div className={cn("mb-10 flex items-center gap-4 sm:mb-16", className)}>
-      <h2 className="inline-block -rotate-1 bg-foreground px-4 pt-2 pb-1 text-2xl uppercase tracking-wide text-background sm:text-3xl">
+      <h2 className="inline-block -rotate-1 bg-foreground px-4 py-1.5 text-lg whitespace-nowrap uppercase text-background sm:text-2xl">
         {children}
       </h2>
       {kana && (
-        <span aria-hidden="true" className="font-dela text-sm tracking-[0.3em] text-foreground/60">
+        <span aria-hidden="true" className="hidden font-dela text-sm tracking-[0.3em] whitespace-nowrap text-foreground/60 sm:inline">
           {kana}
         </span>
       )}
