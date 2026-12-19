@@ -3,19 +3,20 @@
 import { useActionState } from "react";
 import { Loader2, Mail, User } from "lucide-react";
 import { sendContactMessage, type ContactState } from "@/app/contact/actions";
+import { Bubble } from "@/components/manga/bubble";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
 const initialState: ContactState = { status: "idle", message: "" };
 
 const fieldClasses =
-  "w-full rounded-lg border border-foreground/20 bg-input px-4 py-3.5 pr-11 text-foreground placeholder:text-foreground/35 outline-none transition-colors focus:border-foreground/60 focus-visible:ring-2 focus-visible:ring-foreground/15";
+  "w-full rounded-xs border-2 border-foreground bg-input px-4 py-3.5 pr-11 text-foreground placeholder:text-foreground/45 transition-shadow focus:shadow-ink-sm focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 function Label({ htmlFor, children }: { htmlFor: string; children: string }) {
   return (
     <label
       htmlFor={htmlFor}
-      className="block mb-2 font-poppins text-xs uppercase tracking-wider text-foreground/60"
+      className="block mb-2 font-poppins text-xs font-semibold uppercase tracking-wider text-foreground/75"
     >
       {children}
     </label>
@@ -108,18 +109,19 @@ export function ContactForm() {
             )}
           </Button>
 
-          <p
-            aria-live="polite"
-            className={
-              state.status === "error"
-                ? "text-sm text-danger"
-                : state.status === "success"
-                  ? "text-sm text-success"
-                  : "text-xs text-foreground/50"
-            }
-          >
-            {state.message || "I read every message and reply within a day."}
-          </p>
+          <div aria-live="polite">
+            {state.status === "idle" ? (
+              <p className="text-xs text-foreground/60">
+                I read every message and reply within a day.
+              </p>
+            ) : (
+              <Bubble tail="left" className="sm:ml-3">
+                <p className={state.status === "error" ? "text-sm text-danger" : "text-sm text-success"}>
+                  {state.message}
+                </p>
+              </Bubble>
+            )}
+          </div>
         </div>
       </form>
     </Card>

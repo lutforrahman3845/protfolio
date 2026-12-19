@@ -57,15 +57,18 @@ export default function ContactPage() {
   return (
     <main className="w-full px-5 sm:px-6 py-6 sm:py-10">
       <div className="max-w-6xl mx-auto">
-        <h1 className="font-poppins font-bold uppercase tracking-tighter leading-[0.9] text-[clamp(2.5rem,9vw,5.5rem)]">
+        <h1 className="uppercase leading-[0.9] tracking-wide text-[clamp(2.75rem,9vw,6rem)]">
           Contact me
+          <span aria-hidden="true" className="ml-4 align-middle font-dela text-xl tracking-[0.2em] text-accent">
+            コンタクト
+          </span>
         </h1>
         <p className="mt-3 font-poppins text-base sm:text-lg text-foreground/60 max-w-xl">
           Tell me what you&apos;re building and where it&apos;s stuck. I read
           every message and reply within a day.
         </p>
 
-        <div className="mt-3 sm:mt-5 grid gap-5 lg:grid-cols-[minmax(0,20rem)_1fr] items-start">
+        <div className="mt-8 sm:mt-10 grid gap-5 lg:grid-cols-[minmax(0,20rem)_1fr] items-start">
           <Card className="p-7 sm:p-8 flex flex-col gap-8">
             <Detail icon={<MapPin className="h-6 w-6" />} label="Based in">
               Dhaka, Bangladesh — working remote, worldwide.
@@ -96,7 +99,7 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={name}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-foreground/15 text-foreground/70 transition-colors hover:bg-foreground hover:text-background focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-xs border-2 border-foreground bg-input text-foreground shadow-ink-sm transition-colors hover:bg-foreground hover:text-background focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
                   >
                     <Icon className="h-4.5 w-4.5" />
                   </a>
