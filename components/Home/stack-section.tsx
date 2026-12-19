@@ -62,7 +62,7 @@ const STACK: { category: string; items: StackItem[] }[] = [
 function TechIcon({ slug, label }: { slug: IconName; label: string }) {
   return (
     <span
-      className="inline-flex w-7 h-7 shrink-0"
+      className="inline-flex h-5 w-5 shrink-0 sm:h-7 sm:w-7"
       aria-hidden="true"
       title={label}
     >
@@ -81,20 +81,21 @@ export function StackSection() {
           {STACK.map((group, i) => (
             <div
               key={i}
-              className="grid grid-cols-1 md:grid-cols-[300px_1fr]   border-b border-foreground/10 last:border-0 last:pb-0 pb-6"
+              className="grid grid-cols-1 gap-4 border-b border-foreground/10 pb-6 last:border-0 last:pb-0 md:grid-cols-[300px_1fr] md:gap-0"
             >
-              <h3 className="text-3xl sm:text-4xl font-bold uppercase tracking-tighter text-foreground/80">
+              <h3 className="text-2xl font-bold uppercase tracking-tighter text-foreground/80 sm:text-4xl">
                 {group.category}
               </h3>
 
-              <div className="flex flex-wrap gap-3">
+              {/* Phones: an even two-column grid. From sm up: wrapping chips. */}
+              <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
                 {group.items.map((item, j) => (
                   <div
                     key={j}
-                    className="flex items-center gap-2.5 bg-background/90 px-3.5 py-2 sm:px-4 rounded-lg hover:bg-foreground/10 transition-colors"
+                    className="flex min-w-0 items-center gap-2 rounded-lg bg-background/90 px-3 py-2 transition-colors hover:bg-foreground/10 sm:gap-2.5 sm:px-4"
                   >
                     <TechIcon slug={item.slug} label={item.name} />
-                    <span className="text-foreground/80 font-medium">
+                    <span className="truncate text-sm font-medium text-foreground/80 sm:text-base">
                       {item.name}
                     </span>
                   </div>
