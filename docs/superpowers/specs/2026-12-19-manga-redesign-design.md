@@ -66,20 +66,24 @@ server component unless it needs state, and accepts `className`.
 
 | Component | Props | Behaviour |
 |---|---|---|
-| `Panel` | `as?`, `shadow?: "none" \| "sm" \| "lg"`, `tilt?: -2..2`, `tone?: Screentone density`, children | Ink-bordered box. `tilt` rotates by that many degrees (none under reduced motion). |
+| `Panel` | `shadow?: "none" \| "sm" \| "lg"`, `tilt?: -1 \| 0 \| 1`, div props | Ink-bordered box. `tilt` rotates 1deg on md+ only, never under reduced motion. Also exports `panelClasses()` for elements that are not a `div` (list items, links). |
 | `Screentone` | `density: "light" \| "medium" \| "dark"`, `pattern?: "dots" \| "lines"` | Absolutely positioned `aria-hidden` texture layer made from CSS `radial-gradient` / `repeating-linear-gradient`. Utility classes `.tone-dots-{light,medium,dark}` and `.tone-lines` live in `globals.css` so non-React places can use them. |
 | `SpeedLines` | `variant: "radial" \| "horizontal"`, `className` | Inline SVG, `aria-hidden`, `pointer-events-none`, ink at low opacity. |
-| `Sfx` | `children` (the sound text), `rotate?`, `size?` | Decorative lettering: Bangers (Latin) or Dela Gothic (katakana), red fill with ink stroke (`-webkit-text-stroke` + `paint-order`), `aria-hidden`. |
+| `Sfx` | `children` (the sound text), `className` (size and rotation) | Decorative lettering: Bangers (Latin) or Dela Gothic (katakana), red fill with ink stroke (`-webkit-text-stroke` + `paint-order`), `aria-hidden`. |
 | `KatakanaTag` | `children` | Vertical (`writing-mode: vertical-rl`) Dela Gothic label, `aria-hidden`, `hidden md:block`. |
-| `Bubble` | `children`, `tail?: "left" \| "right" \| "bottom"` | Speech-bubble container: ink border, white fill, CSS tail. Used for callouts and form status messages. |
+| `Bubble` | `children`, `tail?: "left" \| "bottom"` | Speech-bubble container: ink border, white fill, CSS tail. Used for callouts and form status messages. |
 
 Updated existing components:
 - `components/ui/button.tsx` — `buttonClasses` becomes the manga button:
   2px ink border, 2px radius, hard shadow, press-into-shadow on active.
-  New `variant?: "primary" \| "secondary"`: primary = red fill, ink text;
-  secondary = white fill. Default `primary`. API otherwise unchanged.
+  New `variant?: "primary" \| "secondary"`: primary = red fill, white text
+  (5.6:1; ink on red is only 3.4:1); secondary = white fill, ink text.
+  Default `primary`. API otherwise unchanged.
 - `components/ui/section-heading.tsx` — caption box: Bangers text in an ink
-  box (paper text on ink), optional `kana` prop rendered as a `KatakanaTag`.
+  box (paper text on ink), optional `kana` prop rendered as small inline
+  Dela Gothic text beside the box (`aria-hidden`).
+- Headings: `h1`–`h3` default to Bangers via a base style in `globals.css`;
+  headings that set `font-poppins` keep Poppins.
 - `components/ui/card.tsx` — becomes a thin wrapper over `Panel`.
 
 ## 3. Pages
