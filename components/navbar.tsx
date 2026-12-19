@@ -22,12 +22,11 @@ function Mark() {
   return (
     <Link
       href="/"
-      className="group flex h-11 items-center gap-3 rounded-xs md:self-end focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className="flex h-11 items-center gap-3 rounded-xs md:self-end focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
-      {/* A hanko: the red name seal Japanese artists sign their pages with. */}
       <span
         aria-hidden="true"
-        className="flex h-9 w-9 -rotate-6 items-center justify-center rounded-xs bg-accent font-dela text-sm leading-none text-white shadow-[inset_0_0_0_2px_var(--color-accent),inset_0_0_0_3px_white] transition-transform duration-200 motion-safe:group-hover:rotate-0"
+        className="flex h-9 w-9 items-center justify-center rounded-xs bg-foreground font-dela text-base leading-none text-background"
       >
         LR
       </span>

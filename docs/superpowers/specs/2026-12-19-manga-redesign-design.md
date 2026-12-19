@@ -127,3 +127,4 @@ Commits, in order:
 
 - 2026-12-19: Headings switched from Bangers to Dela Gothic One (user preference).
 - 2026-12-19, professional polish: the `Sfx` component and its `ドン!` / `BAM!` uses were removed; hero speed lines faded to `foreground/4` and CTA speed lines to `foreground/5`; the hero headline is set in sentence case (other headings stay uppercase). The navbar mark became a red hanko seal (`LR`, white inner line, -6deg, straightens on hover) with "Lutfor Rahman" in Poppins beside it.
+- 2026-12-19: The hanko was replaced at the user's request by the black `LR` square (ink fill, paper Dela Gothic letters), keeping "Lutfor Rahman" beside it.
