@@ -80,7 +80,8 @@ export default function ContactPage() {
                 Socials
               </h2>
               <div className="mt-4 flex flex-wrap gap-3">
-                {SOCIALS.map(({ name, href, Icon }) => (
+                {/* GitHub is left out here: this page is for getting in touch. */}
+                {SOCIALS.filter(({ name }) => name !== "GitHub").map(({ name, href, Icon }) => (
                   <a
                     key={name}
                     href={href}
