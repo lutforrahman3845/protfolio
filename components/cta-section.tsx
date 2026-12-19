@@ -17,7 +17,7 @@ export function CtaSection() {
 
         <Link
           href="/contact"
-          className="mt-5 sm:mt-7 inline-block rounded-lg hover:opacity-70 transition-opacity focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-foreground/40"
+          className="mt-5 sm:mt-7 inline-block rounded-lg hover:opacity-70 transition-opacity focus-visible:outline-3 focus-visible:outline-offset-8 focus-visible:outline-accent"
         >
           <h2 className="font-poppins font-bold uppercase tracking-tighter leading-[0.85] text-[clamp(2.75rem,15vw,11rem)] text-foreground">
             Let&apos;s work

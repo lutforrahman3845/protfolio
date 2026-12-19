@@ -181,7 +181,7 @@ export function ProjectsSection() {
           <SectionHeading className="mb-0 sm:mb-0">Selected work</SectionHeading>
           <Link
             href="/projects"
-            className="pb-3 font-poppins text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+            className="pb-3 font-poppins text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
           >
             All projects
           </Link>
@@ -219,7 +219,7 @@ export function ProjectsSection() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => select(i)}
                   onKeyDown={(e) => onKeyDown(e, i)}
-                  className={`absolute flex cursor-pointer items-center rounded-t-xl border border-b-0 border-foreground/10 bg-(--plate) px-5 text-lg font-medium tracking-tight transition-[transform,color] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground motion-reduce:transition-none sm:px-6 sm:text-xl ${
+                  className={`absolute flex cursor-pointer items-center rounded-t-xl border border-b-0 border-foreground/10 bg-(--plate) px-5 text-lg font-medium tracking-tight transition-[transform,color] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none sm:px-6 sm:text-xl ${
                     selected ? "text-(--deep)" : "text-foreground/55 hover:text-foreground"
                   }`}
                   style={

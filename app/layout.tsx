@@ -5,11 +5,21 @@ import { Navbar } from "@/components/navbar";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SITE } from "@/lib/site";
 import { jsonLdScript, siteJsonLd } from "@/lib/structured-data";
-import { Fraunces, Poppins, JetBrains_Mono } from "next/font/google";
+import { Bangers, Dela_Gothic_One, Poppins, JetBrains_Mono } from "next/font/google";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const bangers = Bangers({
+  variable: "--font-bangers",
+  weight: "400",
   subsets: ["latin"],
+});
+
+// Katakana accents only: decorative, so never preloaded.
+const dela = Dela_Gothic_One({
+  variable: "--font-dela",
+  weight: "400",
+  subsets: ["latin"],
+  preload: false,
+  display: "swap",
 });
 
 const poppins = Poppins({
@@ -67,7 +77,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#EEEDE8",
+  themeColor: "#F5F1E8",
   colorScheme: "light",
 };
 
@@ -77,8 +87,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col font-fraunces custom-scrollbar">
+    <html lang="en" className={`${bangers.variable} ${dela.variable} ${poppins.variable} ${jetbrainsMono.variable} h-full antialiased`}>
+      <body className="min-h-full flex flex-col font-poppins custom-scrollbar">
         <SmoothScroll>
           <Navbar />
           {children}

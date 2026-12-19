@@ -1,22 +1,26 @@
 import { cn } from "@/lib/utils";
 
-/* "* MY STACK" — the asterisk marker that opens every home-page section. */
+/* A manga caption box that opens every home-page section, with an optional
+   katakana gloss beside it (decorative). */
 export function SectionHeading({
   children,
+  kana,
   className,
 }: {
   children: React.ReactNode;
+  kana?: string;
   className?: string;
 }) {
   return (
-    <div
-      className={cn(
-        "flex items-center gap-2 mb-10 sm:mb-16 text-foreground/70 uppercase tracking-widest text-xl font-semibold",
-        className
+    <div className={cn("mb-10 flex items-center gap-4 sm:mb-16", className)}>
+      <h2 className="inline-block -rotate-1 bg-foreground px-4 pt-2 pb-1 text-2xl uppercase tracking-wide text-background sm:text-3xl">
+        {children}
+      </h2>
+      {kana && (
+        <span aria-hidden="true" className="font-dela text-sm tracking-[0.3em] text-foreground/60">
+          {kana}
+        </span>
       )}
-    >
-      <span className="text-5xl" aria-hidden="true">*</span>
-      <h2 className="pb-2">{children}</h2>
     </div>
   );
 }

@@ -21,7 +21,7 @@ function Mark() {
   return (
     <Link
       href="/"
-      className="flex h-11 items-center gap-3 rounded-md md:self-end focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+      className="flex h-11 items-center gap-3 rounded-md md:self-end focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       <span className="text-3xl font-bold italic leading-none tracking-tighter">lr</span>
     </Link>
@@ -66,7 +66,7 @@ export function Navbar() {
                     <Link
                       href={href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex h-11 items-center rounded-md px-5 font-poppins text-sm transition-colors focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground ${
+                      className={`flex h-11 items-center rounded-md px-5 font-poppins text-sm transition-colors focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-accent ${
                         active
                           ? "font-bold text-foreground"
                           : "font-medium text-foreground/60 hover:text-foreground"
@@ -87,7 +87,7 @@ export function Navbar() {
             aria-controls="site-index"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
-            className="-mr-3 inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-foreground hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground md:hidden"
+            className="-mr-3 inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-foreground hover:text-background focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
           >
             {open ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -117,7 +117,7 @@ export function Navbar() {
                       href={href}
                       onClick={() => setOpen(false)}
                       aria-current={active ? "page" : undefined}
-                      className="flex items-baseline gap-3 py-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-foreground"
+                      className="flex items-baseline gap-3 py-4 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                     >
                       <span
                         className={`text-5xl font-medium leading-none tracking-tight ${

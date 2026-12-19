@@ -96,7 +96,7 @@ function ProjectFigure({ figure, tint }: { figure: Figure; tint: string }) {
           role="region"
           aria-label={`${figure.caption} Scrollable.`}
           data-lenis-prevent
-          className="custom-scrollbar mx-auto h-[min(42rem,75vh)] max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-foreground/10 bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+          className="custom-scrollbar mx-auto h-[min(42rem,75vh)] max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-foreground/10 bg-surface focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           <Image
             src={figure.image}
@@ -160,7 +160,7 @@ export default async function ProjectPage({ params }: Props) {
       <article className="mx-auto max-w-6xl">
         <Link
           href="/projects"
-          className="font-poppins text-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+          className="font-poppins text-sm text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
         >
           All projects
         </Link>
@@ -180,7 +180,7 @@ export default async function ProjectPage({ params }: Props) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-block font-poppins text-base font-medium underline decoration-foreground/30 underline-offset-[6px] transition-colors hover:decoration-foreground focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
+              className="mt-6 inline-block font-poppins text-base font-medium underline decoration-foreground/30 underline-offset-[6px] transition-colors hover:decoration-foreground focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
             >
               Visit the live site
             </a>
@@ -259,7 +259,7 @@ export default async function ProjectPage({ params }: Props) {
         {next.slug !== project.slug && (
           <Link
             href={`/projects/${next.slug}`}
-            className="group mt-20 grid overflow-hidden rounded-2xl bg-(--plate) focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground sm:mt-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+            className="group mt-20 grid overflow-hidden rounded-2xl bg-(--plate) focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent sm:mt-28 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
             style={{ "--plate": next.theme.tint } as React.CSSProperties}
           >
             <div className="flex flex-col justify-between gap-6 p-6 sm:p-10">
