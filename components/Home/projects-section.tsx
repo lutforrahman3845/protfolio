@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import { ProjectLinks } from "@/components/projects/project-links";
 import { SectionHeading } from "@/components/ui/section-heading";
@@ -96,6 +97,7 @@ export function ProjectsSection() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const track = useRef<HTMLElement>(null);
   const pinned = useRef(false);
+  const lenis = useLenis();
 
   // While pinned, the section is a tall scroll track and the folder sticks to
   // the viewport; scroll progress through the track picks the front project.
@@ -145,11 +147,10 @@ export function ProjectsSection() {
     // and the scroll position never disagree.
     const top = el.getBoundingClientRect().top + window.scrollY;
     const range = el.offsetHeight - window.innerHeight;
+    const target = top + ((index + 0.5) / PROJECTS.length) * range;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({
-      top: top + ((index + 0.5) / PROJECTS.length) * range,
-      behavior: reduce ? "auto" : "smooth",
-    });
+    if (lenis) lenis.scrollTo(target, { immediate: reduce });
+    else window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
   }
 
   function onKeyDown(event: React.KeyboardEvent, index: number) {

@@ -102,6 +102,7 @@ export function Navbar() {
       <div
         id="site-index"
         hidden={!open}
+        data-lenis-prevent
         className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-background px-5  sm:px-6 md:hidden"
       >
         <nav aria-label="Index" className="motion-safe:animate-[index-in_220ms_ease-out]">

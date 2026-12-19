@@ -95,6 +95,7 @@ function ProjectFigure({ figure, tint }: { figure: Figure; tint: string }) {
           tabIndex={0}
           role="region"
           aria-label={`${figure.caption} Scrollable.`}
+          data-lenis-prevent
           className="custom-scrollbar mx-auto h-[min(42rem,75vh)] max-w-3xl overflow-y-auto overscroll-contain rounded-2xl border border-foreground/10 bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
         >
           <Image
