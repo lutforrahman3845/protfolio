@@ -80,13 +80,6 @@ body {
   );
 }
 
-/* Sound-effect lettering: red fill, ink outline drawn behind the fill. */
-.sfx {
-  color: var(--accent);
-  -webkit-text-stroke: 0.08em var(--foreground);
-  paint-order: stroke fill;
-}
-
 /* Outline lettering: paper fill, ink outline and a hard ink drop. */
 .ink-outline {
   -webkit-text-stroke: 3px var(--foreground);

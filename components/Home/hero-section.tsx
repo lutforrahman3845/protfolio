@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { KatakanaTag } from "@/components/manga/katakana-tag";
 import { Screentone } from "@/components/manga/screentone";
-import { Sfx } from "@/components/manga/sfx";
 import { SpeedLines } from "@/components/manga/speed-lines";
 import { ButtonLink } from "@/components/ui/button";
 
@@ -10,7 +9,7 @@ export function HeroSection() {
     <section className="relative flex min-h-[70vh] w-full flex-col justify-center overflow-hidden px-5 py-10 sm:px-6 sm:py-12">
       {/* Splash-page backdrop: tone on the right, speed lines bursting out. */}
       <Screentone density="light" className="mask-[linear-gradient(to_left,black,transparent_75%)]" />
-      <SpeedLines variant="radial" className="absolute inset-0 h-full w-full text-foreground/7" />
+      <SpeedLines variant="radial" className="absolute inset-0 h-full w-full text-foreground/4" />
       <KatakanaTag className="absolute right-5 bottom-10 text-base sm:right-6">ポートフォリオ</KatakanaTag>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start text-left">
@@ -35,16 +34,11 @@ export function HeroSection() {
           </p>
         </div>
 
-        <div className="relative">
-          <Sfx className="absolute -top-4 right-0 rotate-12 text-4xl sm:-top-14 sm:-right-20 sm:text-8xl">
-            ドン!
-          </Sfx>
-          <h1 className="relative text-[clamp(2rem,5.2vw,4.5rem)] uppercase leading-[1.05] text-foreground">
-            Your idea deserves
-            <br />
-            more than <span className="text-accent">just a website.</span>
-          </h1>
-        </div>
+        <h1 className="text-[clamp(2.25rem,5.6vw,4.75rem)] leading-[1.08] text-foreground">
+          Your idea deserves
+          <br />
+          more than <span className="text-accent">just a website.</span>
+        </h1>
 
         <p className="mt-6 max-w-xl font-poppins text-base leading-relaxed text-foreground/70 sm:mt-8 sm:text-lg">
           I help founders and businesses go digital — understanding the idea,
