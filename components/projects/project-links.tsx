@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/lib/projects";
 
 const linkClasses =
-  "font-poppins text-sm font-medium underline decoration-foreground/30 underline-offset-[6px] transition-colors hover:decoration-foreground focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-base";
+  "font-poppins text-sm font-semibold underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:decoration-foreground focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent sm:text-base";
 
 /* The two ways into a project: the write-up, and the thing itself. */
 export function ProjectLinks({ project }: { project: Project }) {

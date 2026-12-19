@@ -1,4 +1,5 @@
 import StackIcon, { type IconName } from "tech-stack-icons";
+import { Screentone } from "@/components/manga/screentone";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 type StackItem = { name: string; slug: IconName };
@@ -73,17 +74,18 @@ function TechIcon({ slug, label }: { slug: IconName; label: string }) {
 
 export function StackSection() {
   return (
-    <section id="stack" className="w-full py-10 px-5 sm:px-6 bg-foreground/5 relative overflow-hidden">
-      <div className="max-w-6xl mx-auto">
-        <SectionHeading>My stack</SectionHeading>
+    <section id="stack" className="relative w-full overflow-hidden border-y-3 border-foreground bg-surface px-5 py-12 sm:px-6 sm:py-16">
+      <Screentone density="light" />
+      <div className="relative mx-auto max-w-6xl">
+        <SectionHeading kana="スタック">My stack</SectionHeading>
 
         <div className="flex flex-col space-y-6">
           {STACK.map((group, i) => (
             <div
               key={i}
-              className="grid grid-cols-1 gap-4 border-b border-foreground/10 pb-6 last:border-0 last:pb-0 md:grid-cols-[300px_1fr] md:gap-0"
+              className="grid grid-cols-1 gap-4 border-b-3 border-foreground pb-6 last:border-0 last:pb-0 md:grid-cols-[300px_1fr] md:gap-0"
             >
-              <h3 className="text-2xl font-bold uppercase tracking-tighter text-foreground/80 sm:text-4xl">
+              <h3 className="text-2xl uppercase tracking-wide text-foreground sm:text-4xl">
                 {group.category}
               </h3>
 
@@ -92,10 +94,10 @@ export function StackSection() {
                 {group.items.map((item, j) => (
                   <div
                     key={j}
-                    className="flex min-w-0 items-center gap-2 rounded-lg bg-background/90 px-3 py-2 transition-colors hover:bg-foreground/10 sm:gap-2.5 sm:px-4"
+                    className="flex min-w-0 items-center gap-2 rounded-xs border-2 border-foreground bg-input px-3 py-2 shadow-ink-sm transition-transform motion-safe:hover:-translate-y-0.5 sm:gap-2.5 sm:px-4"
                   >
                     <TechIcon slug={item.slug} label={item.name} />
-                    <span className="truncate text-sm font-medium text-foreground/80 sm:text-base">
+                    <span className="truncate text-sm font-medium text-foreground sm:text-base">
                       {item.name}
                     </span>
                   </div>

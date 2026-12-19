@@ -20,10 +20,12 @@ function depthOf(index: number, active: number) {
 
 function Sheet({
   project,
+  number,
   depth,
   preload,
 }: {
   project: Project;
+  number: number;
   depth: number;
   preload: boolean;
 }) {
@@ -36,7 +38,7 @@ function Sheet({
       aria-labelledby={front ? `project-tab-${project.slug}` : undefined}
       aria-hidden={!front}
       inert={!front}
-      className="col-start-1 row-start-1 overflow-hidden rounded-2xl rounded-tl-none border border-foreground/10 bg-(--plate) transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"
+      className="col-start-1 row-start-1 overflow-hidden rounded-xs rounded-tl-none border-3 border-foreground bg-(--plate) transition-transform duration-500 ease-[cubic-bezier(.2,.7,.2,1)] motion-reduce:transition-none"
       style={
         {
           "--plate": project.theme.tint,
@@ -47,15 +49,20 @@ function Sheet({
     >
       <div
         className={`grid h-full transition-opacity duration-300 motion-reduce:transition-none md:min-h-120 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${
-          front ? "opacity-100 delay-150" : "opacity-0"
+          front
+            ? "opacity-100 delay-150 motion-safe:animate-[ink-wipe_500ms_cubic-bezier(.2,.7,.2,1)_150ms_both]"
+            : "opacity-0"
         }`}
       >
         <div className="order-2 flex flex-col p-6 sm:p-9 md:order-0">
-          <p className="font-poppins text-sm text-foreground/70">
+          <p aria-hidden="true" className="font-dela text-2xl leading-none text-foreground">
+            第{number}話
+          </p>
+          <p className="mt-3 font-poppins text-sm text-foreground/75">
             {project.kind}, {project.year}
           </p>
           <h3
-            className="mt-3 text-[clamp(3rem,7vw,5.75rem)] font-medium leading-[0.9] tracking-tight text-(--deep)"
+            className="mt-2 text-[clamp(3rem,7vw,5.75rem)] uppercase leading-[0.9] tracking-wide text-(--deep)"
             style={{ "--deep": project.theme.deep } as React.CSSProperties}
           >
             {project.name}
@@ -178,7 +185,7 @@ export function ProjectsSection() {
     >
       <div className="mx-auto max-w-6xl [@media(min-width:768px)_and_(min-height:680px)]:sticky [@media(min-width:768px)_and_(min-height:680px)]:top-0 [@media(min-width:768px)_and_(min-height:680px)]:flex [@media(min-width:768px)_and_(min-height:680px)]:h-svh [@media(min-width:768px)_and_(min-height:680px)]:flex-col [@media(min-width:768px)_and_(min-height:680px)]:justify-center [@media(min-width:768px)_and_(min-height:680px)]:pt-16">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 sm:mb-8">
-          <SectionHeading className="mb-0 sm:mb-0">Selected work</SectionHeading>
+          <SectionHeading kana="プロジェクト" className="mb-0 sm:mb-0">Selected work</SectionHeading>
           <Link
             href="/projects"
             className="pb-3 font-poppins text-sm font-medium text-foreground/70 transition-colors hover:text-foreground focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
@@ -193,6 +200,7 @@ export function ProjectsSection() {
               <Sheet
                 key={project.slug}
                 project={project}
+                number={i + 1}
                 depth={depthOf(i, active)}
                 preload={i === 0}
               />
@@ -219,15 +227,15 @@ export function ProjectsSection() {
                   tabIndex={selected ? 0 : -1}
                   onClick={() => select(i)}
                   onKeyDown={(e) => onKeyDown(e, i)}
-                  className={`absolute flex cursor-pointer items-center rounded-t-xl border border-b-0 border-foreground/10 bg-(--plate) px-5 text-lg font-medium tracking-tight transition-[transform,color] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none sm:px-6 sm:text-xl ${
-                    selected ? "text-(--deep)" : "text-foreground/55 hover:text-foreground"
+                  className={`absolute flex cursor-pointer items-center rounded-t-xs border-3 border-b-0 border-foreground bg-(--plate) px-5 pt-1 font-bangers text-xl uppercase tracking-wide transition-[transform,color] duration-500 ease-[cubic-bezier(.2,.7,.2,1)] focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none sm:px-6 sm:text-2xl ${
+                    selected ? "text-(--deep)" : "text-foreground/60 hover:text-foreground"
                   }`}
                   style={
                     {
                       "--plate": project.theme.tint,
                       "--deep": project.theme.deep,
                       zIndex: PROJECTS.length - depth,
-                      height: TAB_H + 1,
+                      height: TAB_H + 3,
                       top: TOP - TAB_H,
                       left: `calc(${i} * (min(11rem, 40%) + 0.5rem))`,
                       width: "min(11rem, 40%)",
