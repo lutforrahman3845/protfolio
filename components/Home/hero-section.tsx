@@ -6,14 +6,14 @@ import { ButtonLink } from "@/components/ui/button";
 
 export function HeroSection() {
   return (
-    <section className="relative flex min-h-[70vh] w-full flex-col justify-center overflow-hidden px-5 py-10 sm:px-6 sm:py-12">
+    <section className="relative flex w-full flex-col justify-center overflow-hidden px-5 py-10 sm:px-6 sm:py-14">
       {/* Splash-page backdrop: tone on the right, speed lines bursting out. */}
       <Screentone density="light" className="mask-[linear-gradient(to_left,black,transparent_75%)]" />
       <SpeedLines variant="radial" className="absolute inset-0 h-full w-full text-foreground/4" />
       <KatakanaTag className="absolute right-5 bottom-10 text-base sm:right-6">ポートフォリオ</KatakanaTag>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start text-left">
-        <div className="mb-8 flex items-center gap-4">
+        <div className="mb-6 flex items-center gap-4">
           <div className="relative -rotate-3 overflow-hidden rounded-xs border-2 border-foreground bg-surface shadow-ink-sm">
             <Screentone density="medium" />
             <Image
@@ -40,13 +40,11 @@ export function HeroSection() {
           more than <span className="text-accent">just a website.</span>
         </h1>
 
-        <p className="mt-6 max-w-xl font-poppins text-base leading-relaxed text-foreground/70 sm:mt-8 sm:text-lg">
-          I help founders and businesses go digital — understanding the idea,
-          shaping it into a real product, and building the experience that brings
-          in customers and revenue.
+        <p className="mt-5 max-w-xl font-poppins text-base leading-relaxed text-foreground/70 sm:mt-6 sm:text-lg">
+          I turn founders&apos; ideas into real products that win customers.
         </p>
 
-        <div className="mt-8 flex w-full flex-col gap-4 sm:mt-10 sm:w-auto sm:flex-row sm:items-center sm:gap-6">
+        <div className="mt-7 flex w-full flex-col gap-4 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-6">
           <ButtonLink href="/contact" size="lg" className="w-full sm:w-auto">
             Let&apos;s work together
           </ButtonLink>
@@ -59,7 +57,7 @@ export function HeroSection() {
           </ButtonLink>
         </div>
 
-        <div className="mt-12 w-full max-w-2xl font-mono text-[0.7rem] text-foreground/70 sm:mt-16 sm:text-[0.8rem]">
+        <div className="mt-10 w-full max-w-2xl font-mono text-[0.7rem] text-foreground/70 sm:mt-12 sm:text-[0.8rem]">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t-2 border-foreground pt-4 sm:gap-x-5">
             <span className="inline-flex items-center gap-2">
               <span className="relative flex h-1.5 w-1.5">

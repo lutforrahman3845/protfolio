@@ -183,7 +183,7 @@ export function ProjectsSection() {
       className="w-full scroll-mt-6 px-5 py-14 sm:px-6 sm:py-20 [@media(min-width:768px)_and_(min-height:680px)]:h-[calc(100svh+var(--steps)*70svh)] [@media(min-width:768px)_and_(min-height:680px)]:py-0"
       style={{ "--steps": PROJECTS.length - 1 } as React.CSSProperties}
     >
-      <div className="mx-auto max-w-6xl [@media(min-width:768px)_and_(min-height:680px)]:sticky [@media(min-width:768px)_and_(min-height:680px)]:top-0 [@media(min-width:768px)_and_(min-height:680px)]:flex [@media(min-width:768px)_and_(min-height:680px)]:h-svh [@media(min-width:768px)_and_(min-height:680px)]:flex-col [@media(min-width:768px)_and_(min-height:680px)]:justify-center [@media(min-width:768px)_and_(min-height:680px)]:pt-16">
+      <div className="mx-auto max-w-6xl [@media(min-width:768px)_and_(min-height:680px)]:sticky [@media(min-width:768px)_and_(min-height:680px)]:top-0 [@media(min-width:768px)_and_(min-height:680px)]:flex [@media(min-width:768px)_and_(min-height:680px)]:h-svh [@media(min-width:768px)_and_(min-height:680px)]:flex-col [@media(min-width:768px)_and_(min-height:680px)]:justify-start [@media(min-width:768px)_and_(min-height:680px)]:pt-20">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 sm:mb-8">
           <SectionHeading kana="プロジェクト" className="mb-0 sm:mb-0">Selected work</SectionHeading>
           <Link
