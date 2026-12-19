@@ -4,6 +4,7 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { SpeedLines } from "@/components/manga/speed-lines";
 import { PROJECTS } from "@/lib/projects";
 import { SITE } from "@/lib/site";
 
@@ -21,9 +22,11 @@ function Mark() {
   return (
     <Link
       href="/"
-      className="flex h-11 items-center gap-3 rounded-md md:self-end focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className="flex h-11 items-center gap-3 rounded-xs md:self-end focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
-      <span className="text-3xl font-bold italic leading-none tracking-tighter">lr</span>
+      <span className="flex h-9 w-9 items-center justify-center rounded-xs bg-foreground pt-1 font-bangers text-2xl leading-none text-background">
+        LR
+      </span>
     </Link>
   );
 }
@@ -53,7 +56,7 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full bg-background/80 px-5 backdrop-blur sm:px-6">
+      <header className="sticky top-0 z-50 w-full border-b-3 border-foreground bg-background px-5 sm:px-6">
         <div className="mx-auto flex h-12 max-w-6xl items-center justify-between">
           <Mark />
 
@@ -66,13 +69,30 @@ export function Navbar() {
                     <Link
                       href={href}
                       aria-current={active ? "page" : undefined}
-                      className={`flex h-11 items-center rounded-md px-5 font-poppins text-sm transition-colors focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-accent ${
+                      className={`relative flex h-11 items-center rounded-xs px-5 font-poppins text-sm transition-colors focus-visible:outline-3 focus-visible:-outline-offset-4 focus-visible:outline-accent ${
                         active
-                          ? "font-bold text-foreground"
-                          : "font-medium text-foreground/60 hover:text-foreground"
+                          ? "font-bold text-accent"
+                          : "font-medium text-foreground/70 hover:text-foreground"
                       }`}
                     >
                       {label}
+                      {active && (
+                        <svg
+                          aria-hidden="true"
+                          viewBox="0 0 100 8"
+                          preserveAspectRatio="none"
+                          className="absolute inset-x-4 bottom-1 h-2 text-accent"
+                        >
+                          <path
+                            d="M2 5 C 25 1, 50 8, 98 3"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="3"
+                            strokeLinecap="round"
+                            vectorEffect="non-scaling-stroke"
+                          />
+                        </svg>
+                      )}
                     </Link>
                   </li>
                 );
@@ -87,7 +107,7 @@ export function Navbar() {
             aria-controls="site-index"
             aria-label={open ? "Close menu" : "Open menu"}
             onClick={() => setOpen((o) => !o)}
-            className="-mr-3 inline-flex h-11 w-11 items-center justify-center rounded-lg transition-colors hover:bg-foreground hover:text-background focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+            className="-mr-3 inline-flex h-11 w-11 items-center justify-center rounded-xs transition-colors hover:bg-foreground hover:text-background focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
           >
             {open ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -105,14 +125,15 @@ export function Navbar() {
         data-lenis-prevent
         className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-background px-5  sm:px-6 md:hidden"
       >
-        <nav aria-label="Index" className="motion-safe:animate-[index-in_220ms_ease-out]">
+        <SpeedLines variant="horizontal" className="absolute inset-0 h-full w-full text-foreground/6" />
+        <nav aria-label="Index" className="relative motion-safe:animate-[index-in_220ms_ease-out]">
           <p className="font-poppins text-sm text-foreground/60">Contents</p>
-          <ul className="mt-4 border-t border-foreground/10">
+          <ul className="mt-4 border-t-2 border-foreground">
             {[{ href: "/", label: "Home", note: "Start here", match: "/" }, ...LINKS].map(
               ({ href, label, note, match }) => {
                 const active = match === "/" ? pathname === "/" : isActive(pathname, match);
                 return (
-                  <li key={href} className="border-b border-foreground/10">
+                  <li key={href} className="border-b-2 border-foreground">
                     <Link
                       href={href}
                       onClick={() => setOpen(false)}
@@ -120,15 +141,15 @@ export function Navbar() {
                       className="flex items-baseline gap-3 py-4 focus-visible:outline-3 focus-visible:-outline-offset-2 focus-visible:outline-accent"
                     >
                       <span
-                        className={`text-5xl font-medium leading-none tracking-tight ${
-                          active ? "italic" : ""
+                        className={`font-bangers text-5xl uppercase leading-none tracking-wide ${
+                          active ? "text-accent" : ""
                         }`}
                       >
                         {label}
                       </span>
                       <span
                         aria-hidden="true"
-                        className="mb-1.5 flex-1 border-b-2 border-dotted border-foreground/25"
+                        className="mb-1.5 flex-1 border-b-2 border-dotted border-foreground/40"
                       />
                       <span className="font-poppins text-sm text-foreground/60">{note}</span>
                     </Link>
