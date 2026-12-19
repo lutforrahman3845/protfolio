@@ -35,13 +35,15 @@ export function HeroSection() {
         </div>
 
         <h1 className="text-[clamp(2.25rem,5.6vw,4.75rem)] leading-[1.08] text-foreground">
-          Your idea deserves
+          Turning your ideas
           <br />
-          more than <span className="text-accent">just a website.</span>
+          into <span className="text-accent">real products.</span>
         </h1>
 
-        <p className="mt-5 max-w-xl font-poppins text-base leading-relaxed text-foreground/70 sm:mt-6 sm:text-lg">
-          I turn founders&apos; ideas into real products that win customers.
+        <p className="mt-5 max-w-3xl font-poppins text-base leading-relaxed text-foreground/70 sm:mt-6 sm:text-lg">
+          I help founders and businesses go digital — understanding the idea,
+          shaping it into a real product, and building the experience that brings
+          in customers and revenue.
         </p>
 
         <div className="mt-7 flex w-full flex-col gap-4 sm:mt-8 sm:w-auto sm:flex-row sm:items-center sm:gap-6">
