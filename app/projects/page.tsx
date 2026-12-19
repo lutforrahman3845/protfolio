@@ -41,7 +41,7 @@ function ProjectRow({ project, preload }: { project: Project; preload: boolean }
           fill
           preload={preload}
           sizes="(min-width: 1024px) 320px, (min-width: 768px) 288px, 100vw"
-          className="object-contain p-5 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
+          className="object-contain p-5 transition-transform duration-500 ease-out group-hover:scale-[1.04] motion-reduce:transition-none"
         />
       </Link>
 

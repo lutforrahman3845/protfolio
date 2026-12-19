@@ -80,7 +80,7 @@ function Sheet({
             fill
             preload={preload}
             sizes="(min-width: 1152px) 660px, (min-width: 768px) 58vw, 100vw"
-            className="object-contain p-6 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none sm:p-10"
+            className="object-contain p-6 transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none sm:p-10"
           />
         </Link>
       </div>

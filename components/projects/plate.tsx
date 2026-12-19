@@ -3,13 +3,16 @@ import { cn } from "@/lib/utils";
 
 /* A colour plate: the one place the site's ink-on-paper palette gives way to
    a project's own colour. Mockups are shot on white, so `mix-blend-multiply`
-   lets the tint show through the white while the device keeps its shading. */
+   lets the tint show through the white while the device keeps its shading.
+   Covers are cut out on transparency instead, so pass `blend={false}` for them
+   and the device keeps its true colour on every plate. */
 export function Plate({
   tint,
   image,
   alt,
   sizes,
   preload,
+  blend = true,
   className,
   imageClassName,
   children,
@@ -19,6 +22,7 @@ export function Plate({
   alt: string;
   sizes: string;
   preload?: boolean;
+  blend?: boolean;
   className?: string;
   imageClassName?: string;
   children?: React.ReactNode;
@@ -34,7 +38,7 @@ export function Plate({
         fill
         sizes={sizes}
         preload={preload}
-        className={cn("object-contain mix-blend-multiply", imageClassName)}
+        className={cn("object-contain", blend && "mix-blend-multiply", imageClassName)}
       />
       {children}
     </div>

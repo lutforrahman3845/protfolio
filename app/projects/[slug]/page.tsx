@@ -194,6 +194,7 @@ export default async function ProjectPage({ params }: Props) {
           tint={project.theme.tint}
           image={project.cover.image}
           alt={project.cover.alt}
+          blend={false}
           sizes="(min-width: 1152px) 1152px, 100vw"
           preload
           className="mt-10 h-[clamp(20rem,62vw,44rem)] sm:mt-14"
@@ -279,7 +280,7 @@ export default async function ProjectPage({ params }: Props) {
                 alt=""
                 fill
                 sizes="(min-width: 768px) 576px, 100vw"
-                className="object-contain p-6 mix-blend-multiply transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
+                className="object-contain p-6 transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transition-none"
               />
             </div>
           </Link>
