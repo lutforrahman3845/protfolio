@@ -1,13 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { SpeedLines } from "@/components/manga/speed-lines";
 
 export function CtaSection() {
-  const pathname = usePathname();
 
-  if (pathname === "/contact") return null;
 
   return (
     <section className="relative w-full overflow-hidden px-5 py-10 sm:px-6 sm:py-14">
