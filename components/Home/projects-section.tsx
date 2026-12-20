@@ -3,10 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useLenis } from "lenis/react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ProjectLinks } from "@/components/projects/project-links";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { PROJECTS, type Project } from "@/lib/projects";
+
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const PEEK = 16;
 const TAB_H = 44;
@@ -95,66 +100,61 @@ function Sheet({
   );
 }
 
-/* Scroll-pinning only where the whole folder fits on screen. Keep this query
-   in sync with the `[@media(...)]:` Tailwind classes on the section below. */
+/* The standard GSAP pattern for a pinned, scroll-driven section: on md+
+   screens tall enough for the whole folder, the folder pins in the middle of
+   the screen (under the navbar) and the page gives each project a stretch of
+   scroll (STEP). Scroll position alone decides the front project, so moving
+   back and forth, by wheel, trackpad, touch, keyboard or scrollbar, always
+   agrees with what's on screen. Snap settles each stop exactly on a project. */
 const PIN_QUERY = "(min-width: 768px) and (min-height: 680px)";
+const NAV_H = 64; // the sticky navbar's height
+const STEP = 0.5; // scroll per project, as a share of the viewport height
+const LAST = PROJECTS.length - 1;
 
 export function ProjectsSection() {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const track = useRef<HTMLElement>(null);
-  const pinned = useRef(false);
+  const stage = useRef<HTMLDivElement>(null);
+  const trigger = useRef<ScrollTrigger | null>(null);
+
+  // Lenis drives the window scroll (synced to ScrollTrigger in SmoothScroll).
   const lenis = useLenis();
 
-  // While pinned, the section is a tall scroll track and the folder sticks to
-  // the viewport; scroll progress through the track picks the front project.
-  useEffect(() => {
-    const media = window.matchMedia(PIN_QUERY);
-    let frame = 0;
-
-    function update() {
-      frame = 0;
-      const el = track.current;
-      if (!el || !pinned.current) return;
-      const rect = el.getBoundingClientRect();
-      const range = rect.height - window.innerHeight;
-      if (range <= 0) return;
-      const progress = Math.min(1, Math.max(0, -rect.top / range));
-      setActive(Math.min(PROJECTS.length - 1, Math.floor(progress * PROJECTS.length)));
-    }
-
-    function onScroll() {
-      if (!frame) frame = requestAnimationFrame(update);
-    }
-
-    function onMedia() {
-      pinned.current = media.matches;
-      update();
-    }
-
-    onMedia();
-    media.addEventListener("change", onMedia);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      media.removeEventListener("change", onMedia);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
+  useGSAP(
+    () => {
+      if (LAST < 1) return;
+      const mm = gsap.matchMedia();
+      mm.add(PIN_QUERY, () => {
+        trigger.current = ScrollTrigger.create({
+          trigger: stage.current,
+          pin: true,
+          start: `center center+=${NAV_H / 2}`,
+          end: () => `+=${LAST * window.innerHeight * STEP}`,
+          invalidateOnRefresh: true,
+          snap: {
+            snapTo: 1 / LAST,
+            duration: { min: 0.2, max: 0.6 },
+            delay: 0.1,
+            ease: "power2.inOut",
+          },
+          onUpdate: (self) => setActive(Math.round(self.progress * LAST)),
+        });
+        return () => {
+          trigger.current = null;
+        };
+      });
+    },
+    { scope: stage }
+  );
 
   function select(index: number) {
-    const el = track.current;
-    if (!pinned.current || !el) {
+    const st = trigger.current;
+    if (!st) {
       setActive(index);
       return;
     }
-    // Scroll to the middle of that project's slice of the track, so the tab
-    // and the scroll position never disagree.
-    const top = el.getBoundingClientRect().top + window.scrollY;
-    const range = el.offsetHeight - window.innerHeight;
-    const target = top + ((index + 0.5) / PROJECTS.length) * range;
+    // Scroll to that project's stop, so the tab and the scroll position agree.
+    const target = st.start + (index / LAST) * (st.end - st.start);
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (lenis) lenis.scrollTo(target, { immediate: reduce });
     else window.scrollTo({ top: target, behavior: reduce ? "auto" : "smooth" });
@@ -177,13 +177,8 @@ export function ProjectsSection() {
   }
 
   return (
-    <section
-      ref={track}
-      id="projects"
-      className="w-full scroll-mt-6 px-5 py-14 sm:px-6 sm:py-20 [@media(min-width:768px)_and_(min-height:680px)]:h-[calc(100svh+var(--steps)*70svh)] [@media(min-width:768px)_and_(min-height:680px)]:py-0"
-      style={{ "--steps": PROJECTS.length - 1 } as React.CSSProperties}
-    >
-      <div className="mx-auto max-w-6xl [@media(min-width:768px)_and_(min-height:680px)]:sticky [@media(min-width:768px)_and_(min-height:680px)]:top-0 [@media(min-width:768px)_and_(min-height:680px)]:flex [@media(min-width:768px)_and_(min-height:680px)]:h-svh [@media(min-width:768px)_and_(min-height:680px)]:flex-col [@media(min-width:768px)_and_(min-height:680px)]:justify-start [@media(min-width:768px)_and_(min-height:680px)]:pt-20">
+    <section id="projects" className="w-full scroll-mt-6 px-5 py-10 sm:px-6 sm:py-14">
+      <div ref={stage} className="mx-auto max-w-6xl">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 sm:mb-8">
           <SectionHeading kana="プロジェクト" className="mb-0 sm:mb-0">Selected work</SectionHeading>
           <Link
