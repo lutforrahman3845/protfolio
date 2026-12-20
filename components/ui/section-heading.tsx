@@ -12,7 +12,7 @@ export function SectionHeading({
   className?: string;
 }) {
   return (
-    <div className={cn("mb-10 flex items-center gap-4 sm:mb-16", className)}>
+    <div className={cn("mb-4 flex items-center gap-4 sm:mb-8", className)}>
       <h2 className="inline-block -rotate-1 bg-foreground px-4 py-1.5 text-lg whitespace-nowrap uppercase text-background sm:text-2xl">
         {children}
       </h2>

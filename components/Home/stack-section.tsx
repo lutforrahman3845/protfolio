@@ -74,7 +74,7 @@ function TechIcon({ slug, label }: { slug: IconName; label: string }) {
 
 export function StackSection() {
   return (
-    <section id="stack" className="relative w-full overflow-hidden border-y-3 border-foreground bg-surface px-5 py-12 sm:px-6 sm:py-16">
+    <section id="stack" className="relative w-full overflow-hidden border-y-3 border-foreground bg-surface px-5 py-10 sm:px-6 sm:py-14">
       <Screentone density="light" />
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading kana="スタック">My stack</SectionHeading>
