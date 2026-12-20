@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Panel } from "@/components/manga/panel";
 import { Screentone } from "@/components/manga/screentone";
-import { SOCIALS } from "@/components/social-links";
 import { SectionHeading } from "@/components/ui/section-heading";
 
 /* An anime character sheet: who I am, at a glance. */
@@ -64,25 +63,6 @@ export function AboutSection() {
             them and their business. My job is to help it reach the right
             customers and turn into <span className="font-semibold text-accent">revenue</span>.
           </p>
-
-          <div className="mt-6 flex justify-end">
-
-            <ul aria-label="Find me" className="flex shrink-0 flex-wrap gap-3 md:justify-end">
-              {SOCIALS.map(({ name, href, Icon }) => (
-                <li key={name}>
-                  <a
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${name} (opens in a new tab)`}
-                    className="inline-flex h-11 w-11 items-center justify-center rounded-xs border-2 border-foreground bg-input text-foreground shadow-ink-sm transition-colors hover:bg-foreground hover:text-background focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-accent"
-                  >
-                    <Icon className="h-4.5 w-4.5" />
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
         </Panel>
       </div>
     </section>

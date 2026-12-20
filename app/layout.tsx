@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { CtaSection } from "@/components/cta-section";
 import { Navbar } from "@/components/navbar";
+import { SiteFooter } from "@/components/site-footer";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SITE } from "@/lib/site";
 import { jsonLdScript, siteJsonLd } from "@/lib/structured-data";
@@ -85,6 +86,7 @@ export default function RootLayout({
           <Navbar />
           {children}
           <CtaSection />
+          <SiteFooter />
         </SmoothScroll>
         <script
           type="application/ld+json"
